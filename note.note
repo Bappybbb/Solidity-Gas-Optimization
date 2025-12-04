@@ -1,0 +1,19 @@
+>calldata -> memory copy skip -> cheaper Gas
+>Repeated arr.length  read ,then gas cost high ,so use Local variable
+>Constant -> bytecode direct ,Immutable -> constructor once write -> Gas save
+>Short-circuiting -> unnecessary computation skip -> gas save
+>Consecutive small variable are packed,Gas will be save
+>External + calldata -> Cheaper Gas for array arguments
+> Solidity 0.8+ automatically overflow checking, by unchecked skip doing the Gas save
+>Storage read expensive -> use local memory variable 
+>If you batch multiple operations together, it consumes less gas compared to executing them as separate transactions.
+>External calls are expensive — keep them to a minimum, and you can use local caching instead.
+>Array search expensive -> mapping 0(1) lookup -> Gas save
+>Consecutive small variable pack -> Gas save
+>Skipping storage writes reduces gas usage.
+>Events optional ->avoid unnecessary event emission -> Gas save
+>Batching multiple transfers together results in better gas efficiency.
+>assembly -> direct EVM instruction -> Gas save (high-level loops/ math expensive)
+>Redundant checks/remove unnecessary modifiers -> Gas save
+>Constant array -> bytecode embed -> storage write skip
+  
